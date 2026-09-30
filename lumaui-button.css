@@ -1,5 +1,5 @@
 /* ============================================================
-   LumaUI v1.5.2 — button.css
+   LumaUI v1.5.3 — button.css
    ============================================================ */
 
 .luma-btn {
@@ -27,7 +27,7 @@
 .luma-btn:hover:not(:disabled) {
   box-shadow: var(--luma-neu-convex-hover);
 }
-[data-style="flat"] .luma-btn:hover:not(:disabled) { background: var(--luma-surface-alt); }
+[data-style="flat"] .luma-btn:hover:not(:disabled):not(.luma-btn--primary):not(.luma-btn--danger) { background: var(--luma-surface-alt); }
 
 .luma-btn:active:not(:disabled) { box-shadow: var(--luma-neu-inset); border-color: var(--luma-border-strong); }
 .luma-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
@@ -53,7 +53,7 @@
   box-shadow: 4px 4px 10px rgba(46, 158, 91, 0.35), -2px -2px 6px rgba(255, 255, 255, 0.20);
 }
 .luma-btn--primary:hover:not(:disabled) {
-  background: #27885a;
+  background: var(--luma-on-hover);
   box-shadow: 5px 5px 12px rgba(46, 158, 91, 0.45), -3px -3px 8px rgba(255, 255, 255, 0.25);
 }
 .luma-btn--primary:active:not(:disabled) { box-shadow: inset 3px 3px 7px rgba(0, 0, 0, 0.20); }

@@ -1,6 +1,6 @@
 {
   "name": "lumaui",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "A lightweight, utility-first CSS + JS UI system with neumorphic accents.",
   "license": "MIT",
   "private": true,

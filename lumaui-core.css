@@ -1,41 +1,42 @@
 /* ============================================================
-   LumaUI Design System — v1.5.2 — core.css
+   LumaUI Design System — v1.5.3 — core.css
    トークン / リセット / タイポグラフィ / レイアウト / ユーティリティ
    ============================================================ */
 
 :root {
-  --luma-bg:          #f0f0f0;
-  --luma-surface:     #f0f0f0;
-  --luma-surface-alt: #e8e8e8;
+  --luma-bg:          #ececec;
+  --luma-surface:     #f8f8f8;
+  --luma-surface-alt: #e4e4e4;
   /* surface tiers: existing tokens remain the compatibility baseline */
   --luma-surface-muted:  var(--luma-surface-alt);
-  --luma-surface-raised: #f7f7f7;
-  --luma-surface-hover:  #e2e2e2;
-  --luma-surface-active: #dcdcdc;
+  --luma-surface-raised: #ffffff;
+  --luma-surface-hover:  #dedede;
+  --luma-surface-active: #d6d6d6;
   --luma-surface-0: var(--luma-bg);
   --luma-surface-1: var(--luma-surface);
   --luma-surface-2: var(--luma-surface-raised);
   --luma-surface-3: var(--luma-surface-hover);
   --luma-fg:          #0d0d0d;
-  --luma-fg-muted:    #5a5a5a;
-  --luma-fg-hint:     #9a9a9a;
+  --luma-fg-muted:    #484848;
+  --luma-fg-hint:     #595959;
 
-  --luma-on:          #2e9e5b;
+  --luma-on:          #176b3a;
+  --luma-on-hover:    #12572f;
   --luma-on-bg:       #e6f7ed;
-  --luma-on-border:    rgba(46, 158, 91, 0.30);
-  --luma-error:       #d63031;
+  --luma-on-border:    rgba(23, 107, 58, 0.45);
+  --luma-error:       #ad2022;
   --luma-error-bg:    #fce8e8;
-  --luma-error-border: rgba(214, 48, 49, 0.30);
-  --luma-warning:     #b07800;
+  --luma-error-border: rgba(173, 32, 34, 0.45);
+  --luma-warning:     #795200;
   --luma-warning-bg:  #fff4d6;
-  --luma-warning-border: rgba(176, 120, 0, 0.35);
-  --luma-info:        #2563eb;
+  --luma-warning-border: rgba(121, 82, 0, 0.45);
+  --luma-info:        #1d4fb8;
   --luma-info-bg:     #e8effc;
-  --luma-info-border: rgba(37, 99, 235, 0.30);
+  --luma-info-border: rgba(29, 79, 184, 0.45);
 
-  --luma-border:        rgba(0, 0, 0, 0.12);
-  --luma-border-mid:    rgba(0, 0, 0, 0.20);
-  --luma-border-strong: rgba(0, 0, 0, 0.32);
+  --luma-border:        rgba(0, 0, 0, 0.20);
+  --luma-border-mid:    rgba(0, 0, 0, 0.46);
+  --luma-border-strong: rgba(0, 0, 0, 0.60);
 
   --luma-neu-convex:
     4px 4px 10px rgba(0, 0, 0, 0.12),
@@ -121,6 +122,7 @@
     --luma-fg-hint:     #606060;
 
     --luma-on:          #3dbb6c;
+    --luma-on-hover:    #27885a;
     --luma-on-bg:       #122b1d;
     --luma-on-border:    rgba(61, 187, 108, 0.40);
     --luma-error:       #e05555;
@@ -159,11 +161,12 @@
 }
 
 [data-theme="light"] {
-  --luma-bg: #f0f0f0; --luma-surface: #f0f0f0; --luma-surface-alt: #e8e8e8; --luma-surface-raised: #f7f7f7; --luma-surface-hover: #e2e2e2; --luma-surface-active: #dcdcdc;
+  --luma-on-hover: #12572f;
+  --luma-bg: #ececec; --luma-surface: #f8f8f8; --luma-surface-alt: #e4e4e4; --luma-surface-raised: #ffffff; --luma-surface-hover: #dedede; --luma-surface-active: #d6d6d6;
   --luma-surface-0: var(--luma-bg); --luma-surface-1: var(--luma-surface); --luma-surface-2: var(--luma-surface-raised); --luma-surface-3: var(--luma-surface-hover);
-  --luma-fg: #0d0d0d; --luma-fg-muted: #5a5a5a; --luma-fg-hint: #9a9a9a;
-  --luma-on: #2e9e5b; --luma-on-bg: #e6f7ed; --luma-on-border: rgba(46,158,91,.30); --luma-error: #d63031; --luma-error-bg: #fce8e8; --luma-error-border: rgba(214,48,49,.30); --luma-warning: #b07800; --luma-warning-bg: #fff4d6; --luma-warning-border: rgba(176,120,0,.35); --luma-info: #2563eb; --luma-info-bg: #e8effc; --luma-info-border: rgba(37,99,235,.30);
-  --luma-border: rgba(0,0,0,.12); --luma-border-mid: rgba(0,0,0,.20); --luma-border-strong: rgba(0,0,0,.32);
+  --luma-fg: #0d0d0d; --luma-fg-muted: #484848; --luma-fg-hint: #595959;
+  --luma-on: #176b3a; --luma-on-bg: #e6f7ed; --luma-on-border: rgba(23,107,58,.45); --luma-error: #ad2022; --luma-error-bg: #fce8e8; --luma-error-border: rgba(173,32,34,.45); --luma-warning: #795200; --luma-warning-bg: #fff4d6; --luma-warning-border: rgba(121,82,0,.45); --luma-info: #1d4fb8; --luma-info-bg: #e8effc; --luma-info-border: rgba(29,79,184,.45);
+  --luma-border: rgba(0,0,0,.20); --luma-border-mid: rgba(0,0,0,.46); --luma-border-strong: rgba(0,0,0,.60);
   --luma-neu-convex: 4px 4px 10px rgba(0,0,0,.12), -4px -4px 10px rgba(255,255,255,.85);
   --luma-neu-convex-hover: 5px 5px 12px rgba(0,0,0,.15), -5px -5px 12px rgba(255,255,255,.88);
   --luma-neu-inset: inset 3px 3px 7px rgba(0,0,0,.10), inset -3px -3px 7px rgba(255,255,255,.80);
@@ -174,6 +177,7 @@
 }
 
 [data-theme="dark"] {
+  --luma-on-hover: #27885a;
   --luma-bg: #1a1a1a; --luma-surface: #1a1a1a; --luma-surface-alt: #242424; --luma-surface-raised: #202020; --luma-surface-hover: #2c2c2c; --luma-surface-active: #333333;
   --luma-surface-0: var(--luma-bg); --luma-surface-1: var(--luma-surface); --luma-surface-2: var(--luma-surface-raised); --luma-surface-3: var(--luma-surface-hover);
   --luma-fg: #f0f0f0; --luma-fg-muted: #a0a0a0; --luma-fg-hint: #606060;

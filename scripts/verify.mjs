@@ -75,6 +75,44 @@ assert(css.includes(".luma-tabs--vertical .luma-tabs__list::-webkit-scrollbar"),
 assert(countBraces(css) === 0, "CSS braces are unbalanced");
 assert(countBraces(js) === 0, "JS braces are unbalanced");
 
+/* Light theme contrast: validate both OS-default and explicit palettes. */
+function luminance(hex) {
+  const rgb = hex.match(/[a-f\d]{2}/gi).map((channel) => {
+    const value = parseInt(channel, 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+}
+function contrast(fg, bg) {
+  const values = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+}
+const lightPalettes = [css.match(/:root\s*\{([^}]+)\}/)[1], css.match(/\[data-theme="light"\]\s*\{([^}]+)\}/)[1]];
+for (const palette of lightPalettes) {
+  const tokens = Object.fromEntries([...palette.matchAll(/(--luma-[\w-]+):\s*(#[a-f\d]{6}|rgba\([^)]+\))/gi)].map((match) => [match[1], match[2]]));
+  const surfaces = ["bg", "surface", "surface-alt", "surface-raised", "surface-hover", "surface-active"];
+  for (const fg of ["fg", "fg-muted", "fg-hint", "on", "error", "warning", "info"]) {
+    for (const bg of surfaces) {
+      assert(contrast(tokens[`--luma-${fg}`], tokens[`--luma-${bg}`]) >= 4.5, `Light ${fg} text on ${bg} must meet 4.5:1 contrast`);
+    }
+  }
+  for (const semantic of ["on", "error", "warning", "info"]) {
+    assert(contrast(tokens[`--luma-${semantic}`], tokens[`--luma-${semantic}-bg`]) >= 4.5, `Light ${semantic} badge must meet 4.5:1 contrast`);
+  }
+  for (const fill of ["on", "on-hover", "error"]) {
+    assert(contrast("#ffffff", tokens[`--luma-${fill}`]) >= 4.5, `White text on light ${fill} buttons must meet 4.5:1 contrast`);
+  }
+  const alpha = Number(tokens["--luma-border-mid"].match(/,\s*([\d.]+)\)$/)[1]);
+  for (const bg of surfaces) {
+    const hex = tokens[`--luma-${bg}`];
+    const border = "#" + hex.match(/[a-f\d]{2}/gi).map((channel) => Math.round(parseInt(channel, 16) * (1 - alpha)).toString(16).padStart(2, "0")).join("");
+    assert(contrast(border, hex) >= 3, `Light control border on ${bg} must meet 3:1 contrast`);
+  }
+  assert(tokens["--luma-bg"] !== tokens["--luma-surface"], "Light cards must be distinct from the page background");
+}
+console.log("  ok  Light theme contrast (default / explicit)");
+assert(css.includes(':not(.luma-btn--primary):not(.luma-btn--danger)'), "Flat hover must preserve semantic button fills for white text contrast");
+
 /* ---- 3. JS syntax ---- */
 try {
   new Script(js, { filename: jsPath });

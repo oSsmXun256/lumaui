@@ -72,6 +72,27 @@ LumaUIは「情報を読ませるUI」のためのフレームワークです。
 <button data-luma-theme-toggle>💡</button>  <!-- クリックでテーマをトグル。lumaui.jsが自動処理 -->
 ```
 
+切り替えボタンの位置は自由です。右上固定は `.luma-theme-toggle` の見た目の指定であり、切り替え処理に必要なのは `data-luma-theme-toggle` 属性だけです。設定画面やサイドバーにも置けます。
+
+```html
+<button type="button" class="luma-btn" data-luma-theme-toggle>ライト / ダーク切り替え</button>
+```
+
+ボタンを置かずに固定する場合は `<html data-theme="light">` または `<html data-theme="dark">` を指定します。CSSだけでも有効です。ただし `lumaui.js` を読み込む場合、保存済みの `localStorage` の `luma-theme` が初期化時に優先されます。
+
+独自の設定UIからも変更できます（以下は `lumaui.js` の初期化後に実行）：
+
+```js
+document.documentElement.setAttribute('data-theme', 'light');
+localStorage.setItem('luma-theme', 'light'); // 次回も維持したい場合。保存不可環境ではtry/catchで囲む
+
+// OS設定への追従に戻す
+document.documentElement.removeAttribute('data-theme');
+localStorage.removeItem('luma-theme');
+```
+
+属性と保存済み設定がなければ、`prefers-color-scheme` によってOSのテーマに自動追従します。
+
 ---
 
 ## Surface / Elevation ガイド
@@ -412,7 +433,7 @@ slider.addEventListener('input', e => {
 <span class="luma-badge luma-badge--warning">Warning</span>
 <span class="luma-badge luma-badge--info">Info</span>
 <span class="luma-badge">Default</span>
-<span class="luma-badge luma-badge--no-dot">v1.5.2</span>
+<span class="luma-badge luma-badge--no-dot">v1.5.3</span>
 
 <!-- アバター（新規） -->
 <span class="luma-avatar luma-avatar--sm">A</span>
