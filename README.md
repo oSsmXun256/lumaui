@@ -1,6 +1,6 @@
-# LumaUI (Ver. 1.5.3)
+# LumaUI (Ver. 1.6.0)
 
-[![Version](https://img.shields.io/badge/version-1.5.3-blue.svg)](https://github.com/oSsmXun256/lumaui/releases)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](https://github.com/oSsmXun256/lumaui/releases)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 ---
@@ -20,6 +20,7 @@ LumaUIは、シンプルさと実用性を重視したCSS + JSベースのUIシ�
 
 | バージョン | 変更種別 | 主な内容 |
 | :--- | :--- | :--- |
+| **v1.6.0** | レイアウト改善 | サイドバー付きページのコンテンツを右端まで広げる |
 | **v1.5.3** | ライトテーマ改善 | 面の階層・補足文字・セマンティックカラー・操作枠線のコントラストを改善、フラット表示の色付きボタンのホバーを修正 |
 | **v1.5.2** | 配布更新 | V1.5.1の横スクロールタブ・モバイル縦タブ修正とアクセシビリティ改善を再検証 |
 | **v1.5.1** | UX / レスポンシブ修正 | 横スクロールタブの標準スクロールバーを非表示化、モバイル縦タブの表示崩れを修正、複数選択Dropdownの検索・アクセシビリティを強化 |

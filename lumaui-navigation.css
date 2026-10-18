@@ -1,5 +1,5 @@
 /* ============================================================
-   LumaUI v1.5.3 — navigation.css
+   LumaUI v1.6.0 — navigation.css
    ============================================================ */
 
 .luma-nav { background: var(--luma-surface); border: 1px solid var(--luma-border); }
@@ -36,6 +36,7 @@
 }
 
 .luma-main-with-sidebar { margin-left: 240px; }
+.luma-main-with-sidebar.luma-page { max-width: none; margin-right: 0; }
 @media (max-width: 768px) { .luma-main-with-sidebar { margin-left: 0; } }
 
 .luma-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); opacity: 0; pointer-events: none; transition: opacity var(--luma-trans-base); z-index: var(--luma-z-overlay); }

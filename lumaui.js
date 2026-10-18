@@ -1,5 +1,5 @@
 /* ============================================================
-   LumaUI v1.5.3 — lumaui.js
+   LumaUI v1.6.0 — lumaui.js
    Dropdown / Drawer / ThemeToggle / Modal / Tabs / Accordion / Toast
    キーボード操作: Arrow / Home / End / Esc / Tab Trap
    ============================================================ */
