@@ -1,22 +1,38 @@
-# LumaUI (Ver. 1.6.0)
+# LumaUI
+
+ライトテーマとダークテーマに対応した、フレームワークに依存しない CSS・JavaScript の UI ライブラリです。
 
 [![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](https://github.com/oSsmXun256/lumaui/releases)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
----
+## ページに組み込む
 
-LumaUIは、シンプルさと実用性を重視したCSS + JSベースのUIシステムです。
+[lumaui.css](lumaui.css) と [lumaui.js](lumaui.js) を HTML と同じディレクトリに置き、次の2行を `<head>` に追加します。
 
-**Design Philosophy**: 情報量が多くても読みやすいことを最優先にし、装飾は控えめにします。面の階層はSurface(背景色の段階)とBorder(ボーダー)とElevation(影の段階)の3つの軸で表現し、Neumorphismは入力系・補助表現のアクセントとしてだけ使います。Glowやガラスなどの演出は持ちません。
+```html
+<link rel="stylesheet" href="./lumaui.css">
+<script defer src="./lumaui.js"></script>
+```
 
-- 見やすさ重視の設計
-- 軽量で扱いやすい構成
-- ライト / ダーク両対応
-- Neumorphismを補助的に取り入れたデザイン
-- surface/elevationトークン、縦タブ、静的カード/操作カードの明示を標準提供
-- セマンティックカラー(success / error / warning / info)を標準提供
+[デモの HTML](demo.html) · [利用ガイド](guide.md) · [更新履歴](CHANGELOG.md)
 
-フレームワークに依存せず、直感的に使えることを目的としています。
+## デザイン
+
+- 背景色（Surface）、枠線（Border）、影（Elevation）で面の階層を表します。
+- 縦タブと、操作できるカード・表示専用カードを使い分けられます。
+- 状態表示には `success`、`error`、`warning`、`info` の4色を使います。
+- 入力欄などの補助表現にだけ Neumorphism を使い、発光やガラスの効果は使いません。
+
+## 検証
+
+Node.js がある環境では次のコマンドで、結合版 `lumaui.css` が分割モジュールと同期していること、必須トークン/クラスが存在すること、`lumaui.js` の主要な挙動(モーダルのフォーカス復帰・スクロールロック、ドロップダウンのタブストップ除去、トーストのエスケープ処理、タブのキーボード操作)を確認できます。
+
+```bash
+npm test    # 検証のみ
+npm run build  # lumaui.css を分割モジュールから再生成
+```
+
+## バージョン別の変更点
 
 | バージョン | 変更種別 | 主な内容 |
 | :--- | :--- | :--- |
@@ -29,12 +45,3 @@ LumaUIは、シンプルさと実用性を重視したCSS + JSベースのUIシ�
 | **v1.3** | 機能追加 | レスポンシブ・モバイル対応強化 |
 | **v1.2** | デザイン調整 | デザインの調整 |
 | **v1.1** | デザイン調整 | 影の調整 |
-
-## 検証
-
-Node.js がある環境では次のコマンドで、結合版 `lumaui.css` が分割モジュールと同期していること、必須トークン/クラスが存在すること、`lumaui.js` の主要な挙動(モーダルのフォーカス復帰・スクロールロック、ドロップダウンのタブストップ除去、トーストのエスケープ処理、タブのキーボード操作)を確認できます。
-
-```bash
-npm test    # 検証のみ
-npm run build  # lumaui.css を分割モジュールから再生成
-```
