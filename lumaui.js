@@ -72,7 +72,7 @@
           item.hidden = !visible;
           if (visible) visibleCount += 1;
         });
-        Array.prototype.slice.call(list.querySelectorAll('.luma-dropdown__group-label')).forEach(function (group) {
+        list.querySelectorAll('.luma-dropdown__group-label').forEach(function (group) {
           var next = group.nextElementSibling, hasVisible = false;
           while (next && !next.classList.contains('luma-dropdown__group-label') && !next.classList.contains('luma-multiselect__empty')) {
             if (next.classList.contains('luma-dropdown__item') && !next.hidden) hasVisible = true;
