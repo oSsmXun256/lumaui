@@ -226,6 +226,45 @@ function testDropdownTabindex() {
   assert(!rootEl.classList.contains("is-open"), "Escape must close the dropdown");
 }
 
+function testMultiSelectFiltering() {
+  const doc = createDocument();
+  const root = new FakeElement("div", { class: "luma-dropdown", "data-multiple": "true" });
+  const trigger = new FakeElement("button", { class: "luma-dropdown__trigger" });
+  const list = new FakeElement("div", { class: "luma-dropdown__list" });
+  const search = new FakeElement("input", { class: "luma-multiselect__search" });
+  const empty = new FakeElement("div", { class: "luma-multiselect__empty" });
+  const alpha = new FakeElement("button", { class: "luma-dropdown__item", text: "Alpha" });
+  const beta = new FakeElement("button", { class: "luma-dropdown__item", text: "Beta" });
+  // FakeElement does not reflect data-* attributes as DOMStringMap.
+  root.dataset = {};
+  alpha.dataset = { value: "a" };
+  beta.dataset = { value: "b" };
+  for (const el of [search, alpha, beta, empty]) list.appendChild(el);
+  root.appendChild(trigger);
+  root.appendChild(list);
+  doc.body.appendChild(root);
+  withDoc(doc, root, trigger, list, search, alpha, beta, empty);
+
+  const changes = [];
+  root.addEventListener("luma:change", e => changes.push(Array.from(e.detail.values)));
+  bootLumaUI(doc);
+  trigger.click();
+  assert(doc.activeElement === search, "multi-select must focus its search field");
+  beta.click();
+  search.value = " ALP ";
+  search.dispatchEvent(new FakeEvent("input"));
+  assert(!alpha.hidden && beta.hidden && empty.hidden, "search must ignore case and outer whitespace");
+  assert(beta.getAttribute("aria-selected") === "true", "filtering must preserve the hidden selection");
+  assert(JSON.stringify(changes) === '[["b"]]', "filtering must not emit a selection change");
+  search.dispatchEvent(new FakeEvent("keydown", { key: "ArrowDown" }));
+  assert(doc.activeElement === alpha, "arrow down must focus the first visible option");
+  alpha.click();
+  assert(JSON.stringify(changes) === '[["b"],["a","b"]]', "changes must describe both selections");
+  search.value = "no-match";
+  search.dispatchEvent(new FakeEvent("input"));
+  assert(alpha.hidden && beta.hidden && !empty.hidden, "no search results must show the empty state");
+}
+
 function testAccordion() {
   const doc = createDocument();
   const item = new FakeElement("div", { class: "luma-accordion__item" });
@@ -291,6 +330,7 @@ const tests = [
   ["Toast (XSS-safe)", testToast],
   ["Modal (focus restore / scroll lock)", testModal],
   ["Dropdown (tabindex hygiene)", testDropdownTabindex],
+  ["Multi-select (search / keyboard / selection)", testMultiSelectFiltering],
   ["Accordion (visibility)", testAccordion],
   ["Tabs (keyboard)", testTabs],
   ["Tabs (vertical)", testTabsVertical]
