@@ -2,7 +2,7 @@
 
 ライトテーマとダークテーマに対応した、フレームワークに依存しない CSS・JavaScript の UI ライブラリです。
 
-[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](https://github.com/oSsmXun256/lumaui/releases)
+[![Version](https://img.shields.io/badge/version-1.6.1-blue.svg)](https://github.com/oSsmXun256/lumaui/releases)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 ## ページに組み込む
@@ -36,6 +36,7 @@ npm run build  # lumaui.css を分割モジュールから再生成
 
 | バージョン | 変更種別 | 主な内容 |
 | :--- | :--- | :--- |
+| **v1.6.1** | 検証改善 | 複数選択Dropdownの検索・選択・キーボード操作を回帰検証 |
 | **v1.6.0** | レイアウト改善 | サイドバー付きページのコンテンツを右端まで広げる |
 | **v1.5.3** | ライトテーマ改善 | 面の階層・補足文字・セマンティックカラー・操作枠線のコントラストを改善、フラット表示の色付きボタンのホバーを修正 |
 | **v1.5.2** | 配布更新 | V1.5.1の横スクロールタブ・モバイル縦タブ修正とアクセシビリティ改善を再検証 |
